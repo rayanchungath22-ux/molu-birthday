@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>A Little Something For You</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- SCENE 1: LOCK -->
+  <main id="lockScene" class="scene active">
+    <div class="grain"></div>
+    <div class="lock-card">
+      <p class="eyebrow">A LITTLE SOMETHING</p>
+
+      <div class="lock-art" aria-hidden="true">
+        <div class="crescent"></div>
+        <div class="padlock">
+          <div class="shackle"></div>
+          <div class="lock-body"><span></span></div>
+        </div>
+      </div>
+
+      <p class="lock-label">ENTER THE PASSWORD</p>
+      <div id="pinDisplay" class="pin-display" aria-label="Password"></div>
+
+      <div class="keypad" id="keypad">
+        <button data-key="1">1</button><button data-key="2">2</button><button data-key="3">3</button>
+        <button data-key="4">4</button><button data-key="5">5</button><button data-key="6">6</button>
+        <button data-key="7">7</button><button data-key="8">8</button><button data-key="9">9</button>
+        <button class="empty" tabindex="-1"></button><button data-key="0">0</button><button data-key="back">⌫</button>
+      </div>
+
+      <p id="lockHint" class="lock-hint">A small secret is waiting.</p>
+    </div>
+  </main>
+
+  <!-- SCENE 2: FALLING FLOWERS -->
+  <section id="flowerScene" class="scene flower-scene">
+    <div class="falling-flowers" id="fallingFlowers"></div>
+    <div class="flower-wash"></div>
+    <div class="flower-title">
+      <p class="eyebrow">JUST FOR YOU</p>
+      <h1>Something beautiful<br>is about to unfold.</h1>
+    </div>
+    <div class="envelope-wrap" id="envelopeWrap">
+      <button class="envelope" id="envelope" aria-label="Open envelope">
+        <span class="envelope-back"></span>
+        <span class="envelope-paper">FOR YOU</span>
+        <span class="envelope-flap"></span>
+        <span class="seal"></span>
+      </button>
+      <p>open the envelope</p>
+    </div>
+  </section>
+
+  <!-- SCENE 3: MEMORY BOARD -->
+  <section id="boardScene" class="scene board-scene">
+    <div class="board-bg"></div>
+    <header class="board-header">
+      <p class="eyebrow">A FEW THINGS I WANTED YOU TO FIND</p>
+      <h2>Little pieces of a story.</h2>
+    </header>
+
+    <div class="memory-board">
+      <button class="board-item photo-item photo-one" data-photo="0">
+        <span class="scratch-layer">SCRATCH<br>HERE</span>
+        <img src="images/photo1.jpg" alt="Memory one">
+        <span class="caption">The prettiest person I've ever seen.</span>
+      </button>
+
+      <button class="board-item photo-item photo-two" data-photo="1">
+        <span class="scratch-layer">SCRATCH<br>HERE</span>
+        <img src="images/photo2.jpg" alt="Memory two">
+        <span class="caption">The most beautiful soul I've ever known.</span>
+      </button>
+
+      <button class="board-item photo-item photo-three" data-photo="2">
+        <span class="scratch-layer">SCRATCH<br>HERE</span>
+        <img src="images/photo3.jpg" alt="Memory three">
+        <span class="caption">The most lovable one.</span>
+      </button>
+
+      <button class="board-item photo-item photo-four" data-photo="3">
+        <span class="scratch-layer">SCRATCH<br>HERE</span>
+        <img src="images/photo4.jpg" alt="Memory four">
+        <span class="caption">The girl who makes every moment brighter.</span>
+      </button>
+
+      <button class="board-item letter-item" id="letterItem">
+        <span class="paper-edge"></span>
+        <span class="letter-label">A LETTER</span>
+        <span class="letter-lines"></span>
+      </button>
+
+      <button class="board-item music-item" id="musicItem">
+        <span class="record"></span>
+        <span class="music-copy">
+          <small>A SONG FOR YOU</small>
+          <strong id="boardSongTitle">Song 1</strong>
+          <em>tap to play</em>
+        </span>
+        <span class="play-mark">▶</span>
+      </button>
+    </div>
+
+    <button id="nextButton" class="next-button" type="button">NEXT</button>
+  </section>
+
+  <!-- SCRATCH MODAL -->
+  <div id="scratchModal" class="modal">
+    <div class="scratch-card-shell">
+      <button class="close-modal" data-close="scratchModal">×</button>
+      <canvas id="scratchCanvas"></canvas>
+      <img id="scratchImage" src="" alt="Hidden memory">
+      <p id="scratchCaption"></p>
+    </div>
+  </div>
+
+  <!-- LETTER MODAL -->
+  <div id="letterModal" class="modal">
+    <article class="letter">
+      <button class="close-modal" data-close="letterModal">×</button>
+      <p class="letter-date">FROM RAYAN</p>
+      <h2>Happiest Birthday, Molu.</h2>
+      <div id="letterText">
+        <p>Happiest Birthday to my dearest Molu.</p>
+<p>I don't think you realize how valuable you are to me. Somehow, even when I'm having the worst day, just talking to you can make everything feel better. Your presence has become such a beautiful part of my life, and I hope you never doubt how much you mean to me.</p>
+<p>Sometimes you ask me why I love you, and honestly, I don't think I have an answer that could ever explain it properly. I don't love you because of one particular reason or one particular thing about you. I just do. It feels as natural as breathing, something my heart simply knows without needing an explanation.</p>
+<p>More than anything, I want to see you happy. I want to watch you achieve every dream you've ever had, become the person you want to be, and make everyone around you proud. Whatever life brings, I'll always want the best for you, and I'll always be someone who believes in you, even on the days when you don't believe in yourself.</p>
+<p>And if there's one thing I hope you remember from this letter, it's that you are deeply loved, appreciated, and special to me—not just today, but every day. Thank you for being a part of my life and for giving me so many moments I'll always carry with me. I hope this year brings you closer to everything you've ever wished for, and more importantly, I hope it gives you countless reasons to smile.</p>
+<p>Happy Birthday, Molu. I hope you have the most beautiful day.</p>
+      </div>
+      <p class="letter-sign">— Rayan</p>
+    </article>
+  </div>
+
+  <!-- MUSIC MODAL -->
+  <div id="musicModal" class="modal">
+    <div class="music-player">
+      <button class="close-modal" data-close="musicModal">×</button>
+      <button id="muteButton" class="volume-toggle" type="button" aria-label="Mute audio" title="Mute audio">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path class="speaker-shape" d="M3 9v6h4l5 4V5L7 9H3z"></path>
+          <path class="sound-waves" d="M15 8.5a5 5 0 0 1 0 7M17.5 6a8.5 8.5 0 0 1 0 12"></path>
+          <path class="sound-slash" d="M15 9l6 6m0-6l-6 6"></path>
+        </svg>
+      </button>
+      <div class="album-art"><span></span></div>
+      <p class="eyebrow">A SONG I CHOSE FOR YOU</p>
+      <h2 id="songTitle">Song title</h2>
+      <p id="songArtist">Artist</p>
+      <input id="progress" type="range" min="0" max="100" value="0">
+      <div class="track-time"><span id="currentTime">0:00</span><span id="totalTime">0:00</span></div>
+      <div class="player-controls">
+        <button id="prevButton" type="button" aria-label="Previous song">PREV</button>
+        <button id="playButton" type="button">PLAY</button>
+        <button id="nextSongButton" type="button" aria-label="Next song">NEXT</button>
+      </div>
+      <p class="track-count" id="trackCount">SONG 1 OF 7</p>
+      <audio id="audio" src="audio/song1.mp3" preload="metadata"></audio>
+    </div>
+  </div>
+
+  <!-- SCENE 4: YOUTUBE PLANT + BIRTHDAY MESSAGE -->
+  <section id="growthScene" class="scene growth-scene yt-final-scene">
+    <iframe id="plantFrame" class="yt-plant-frame" title="A flower garden blooming" aria-hidden="true"></iframe>
+    <div class="yt-vignette"></div>
+    <div class="yt-heading">
+      <p class="eyebrow">A BIRTHDAY WISH FOR YOU</p>
+      <h2>Happiest Birthday, My Love</h2>
+      <p>A little garden, blooming just for you.</p>
+    </div>
+    <div class="yt-compliment yt-c1">You are beautiful in every way.</div>
+    <div class="yt-compliment yt-c2">For my one and only love.</div>
+    <div class="yt-compliment yt-c3">I'm lucky to have you.</div>
+    <div class="yt-compliment yt-c4">You make every day feel special.</div>
+    <button id="backToMemoriesButton" class="back-to-memories-button" type="button">BACK TO PHOTOS &amp; SONGS</button>
+  </section>
+
+
+  <!-- SCENE 5: CAKE CUTTING -->
+  <section id="cakeScene" class="scene cake-scene">
+    <div class="cake-bg-glow"></div>
+    <div class="cake-stars" id="cakeStars"></div>
+    <div class="cake-heading">
+      <p class="eyebrow">ONE MORE LITTLE MOMENT</p>
+      <h2>Let's cut the cake</h2>
+      <p class="cake-instruction" id="cakeInstruction">Swipe across the cake to cut it.</p>
+    </div>
+
+    <div class="cake-stage" id="cakeStage" aria-label="Animated birthday cake">
+      <div class="cake-plate"></div>
+      <div class="cake-shadow"></div>
+      <div class="cake-body cake-bottom">
+        <div class="icing drip d1"></div><div class="icing drip d2"></div><div class="icing drip d3"></div><div class="icing drip d4"></div>
+        <div class="cake-filling"></div>
+      </div>
+      <div class="cake-body cake-middle">
+        <div class="icing drip d1"></div><div class="icing drip d2"></div><div class="icing drip d3"></div>
+      </div>
+      <div class="cake-top">
+        <div class="cake-top-surface"></div>
+        <div class="berry b1"></div><div class="berry b2"></div><div class="berry b3"></div>
+      </div>
+      <div class="candle c1"><span class="flame"></span></div>
+      <div class="candle c2"><span class="flame"></span></div>
+      <div class="candle c3"><span class="flame"></span></div>
+      <div class="cake-knife" id="cakeKnife" aria-hidden="true"><span></span></div>
+      <div class="cut-line" id="cutLine"></div>
+    </div>
+
+    <div class="cake-message" id="cakeMessage" aria-live="polite">
+      <div class="cake-message-small">TODAY IS ALL ABOUT YOU</div>
+      <h1>HAPPY BIRTHDAY</h1>
+      <p>May every beautiful thing find its way to you.</p>
+    </div>
+
+    <button id="finalLetterButton" class="final-letter-button" type="button">READ MY LAST LETTER</button>
+    <button id="cakeBackButton" class="cake-back" type="button">BACK TO THE GARDEN</button>
+  </section>
+
+
+  <!-- BACKGROUND MUSIC CONTROL (visible on the memory, garden and cake screens) -->
+  <button id="backgroundMuteButton" class="volume-toggle background-mute-toggle" type="button" aria-label="Mute background music" title="Mute background music" aria-hidden="true">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path class="speaker-shape" d="M3 9v6h4l5 4V5L7 9H3z"></path>
+      <path class="sound-waves" d="M15 8.5a5 5 0 0 1 0 7M17.5 6a8.5 8.5 0 0 1 0 12"></path>
+      <path class="sound-slash" d="M15 9l6 6m0-6l-6 6"></path>
+    </svg>
+  </button>
+
+  <!-- FINAL BIRTHDAY LETTER -->
+  <div id="finalLetterModal" class="modal">
+    <article class="letter final-letter">
+      <button class="close-modal" data-close="finalLetterModal" aria-label="Close">×</button>
+      <p class="letter-date">ONE LAST THING</p>
+      <h2>Dear Molu,</h2>
+      <div><p>Happiest Birthday to my dear Molu. I hope this new year of your life brings you all the happiness, peace, and beautiful moments you deserve. I just want you to know how incredibly precious you are to me, and I hope you always remember that. More than anything, thank you for being exactly who you are, for being a part of my life, and for making my world brighter just by being in it. Because of you, I always want to keep trying to become a better person, someone you can always be proud of and someone who deserves to have you in his life.</p>
+<p>I care about you more than I could ever properly put into words. And whenever you feel like nobody cares about you or that you have to face everything alone, please remember that I will always be here, supporting you, believing in you, and caring about you with all my heart. You mean more to me than you probably realize, and I honestly can't imagine my life without you in it.</p>
+<p>I love you so, so much, Molu.</p></div>
+      <p class="letter-sign">— Rayan</p>
+    </article>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
